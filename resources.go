@@ -31,7 +31,8 @@ func merge(base Object, fields Object) Object {
 // DomainsService manages sending domains.
 type DomainsService struct{ c *Client }
 
-// Create adds a domain; fields may hold region, open_tracking, click_tracking...
+// Create adds a domain. The API reads only the name here; set open_tracking, click_tracking and
+// the other settings with Update.
 func (s *DomainsService) Create(ctx context.Context, name string, fields Object) (Object, error) {
 	return s.c.object(ctx, http.MethodPost, "/domains", nil, merge(Object{"name": name}, fields))
 }

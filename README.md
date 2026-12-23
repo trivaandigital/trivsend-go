@@ -21,7 +21,7 @@ sent, err := client.Emails.Send(ctx, &trivsend.SendEmailRequest{
 	Text:      "Your code is 482913. It expires in 5 minutes.",
 	Priority:  trivsend.PriorityHigh,
 	ExpiresAt: &expires, // never sent after this; you get email.failed with expired: true instead
-}, trivsend.WithIdempotencyKey("otp-482913"))
+}, trivsend.WithIdempotencyKey("otp-"+attemptID)) // your ID for this sign-in attempt, never the code itself
 
 var apiErr *trivsend.Error
 if errors.As(err, &apiErr) {

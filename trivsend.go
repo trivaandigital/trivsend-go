@@ -106,8 +106,9 @@ func New(apiKey string, opts ...Option) (*Client, error) {
 // RequestOption changes one request.
 type RequestOption func(*http.Request)
 
-// WithIdempotencyKey makes a retried send safe: the same key within 24 hours returns the
-// first email instead of sending again.
+// WithIdempotencyKey makes a retried send safe: the same key returns the first email instead of
+// sending again, even with another recipient. Use your own ID for the event ("otp-" plus the
+// sign-in attempt's ID), never the code itself: codes repeat between people.
 func WithIdempotencyKey(key string) RequestOption {
 	return func(r *http.Request) { r.Header.Set("Idempotency-Key", key) }
 }
